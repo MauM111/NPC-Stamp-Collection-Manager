@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="NPCStampApp" default="run" basedir=".">
+    <property name="src.dir" value="src"/>
+    <property name="build.dir" value="build"/>
+    <property name="main.class" value="Main"/>
+    <target name="clean"><delete dir="${build.dir}"/></target>
+    <target name="compile" depends="clean">
+        <mkdir dir="${build.dir}/classes"/>
+        <javac srcdir="${src.dir}" destdir="${build.dir}/classes" includeantruntime="false" source="8" target="8"/>
+    </target>
+    <target name="run" depends="compile">
+        <java classname="${main.class}" fork="true">
+            <classpath><pathelement location="${build.dir}/classes"/></classpath>
+        </java>
+    </target>
+</project>
